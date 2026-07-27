@@ -15,11 +15,18 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = form.querySelector("button");
   button.disabled = true;
+  status.classList.remove("error");
   status.textContent = "Reading the performance and engraving your score…";
   result.hidden = true;
   try {
-    const response = await fetch("/api/convert", { method: "POST", body: new FormData(form) });
-    const payload = await response.json();
+    const response = await fetch("/api/convert", {
+      method: "POST",
+      body: new FormData(form),
+    });
+    const contentType = response.headers.get("content-type") || "";
+    const payload = contentType.includes("application/json")
+      ? await response.json()
+      : { detail: await response.text() };
     if (!response.ok) throw new Error(payload.detail || "Conversion failed.");
     document.querySelector("#xml-download").href = payload.musicxml_url;
     document.querySelector("#pdf-download").href = payload.pdf_url;
@@ -32,9 +39,11 @@ form.addEventListener("submit", async (event) => {
     result.hidden = false;
     result.scrollIntoView({ behavior: "smooth" });
   } catch (error) {
-    status.textContent = error.message;
+    status.textContent = error instanceof TypeError
+      ? "The converter could not be reached. Check your Tailscale connection and try again."
+      : error.message;
+    status.classList.add("error");
   } finally {
     button.disabled = false;
   }
 });
-

@@ -2,8 +2,9 @@
 
 A deliberately small piano MIDI-to-notation service. It reads MIDI timing,
 quantizes starts and durations, groups near-simultaneous notes into chords,
-produces MusicXML with `music21`, renders PDF with MuseScore, and previews the
-result with OpenSheetMusicDisplay.
+produces MusicXML with `music21`, engraves vector PDF pages with embedded
+Verovio and CairoSVG libraries, and previews the result with
+OpenSheetMusicDisplay. No desktop notation application is used by the service.
 
 ## Run locally
 
@@ -13,7 +14,7 @@ pip install -e ".[dev]"
 uvicorn app.main:app --reload
 ```
 
-MuseScore 3 must be installed for PDF generation. Open `http://localhost:8000`.
+Open `http://localhost:8000`.
 
 ## Scope
 
