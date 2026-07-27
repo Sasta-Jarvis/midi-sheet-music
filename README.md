@@ -24,6 +24,8 @@ dynamics, pedal, fingerings, or multiple voices.
 
 ## Development deployment
 
-Pushes to `develop` build on the private home-cluster runner and deploy to the
-`midi-sheet-music-dev` namespace. The application is exposed only on the
+Deployment is orchestrated from the private `Sasta-Jarvis/home-cluster`
+repository so its repository-scoped runner is never exposed to application
+pull requests. It builds an exact commit from this repository and deploys it to
+the `midi-sheet-music-dev` namespace. The application is exposed only on the
 cluster's Tailscale address at NodePort `30220`.
