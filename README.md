@@ -1,0 +1,29 @@
+# MIDI Sheet Music
+
+A deliberately small piano MIDI-to-notation service. It reads MIDI timing,
+quantizes starts and durations, groups near-simultaneous notes into chords,
+produces MusicXML with `music21`, renders PDF with MuseScore, and previews the
+result with OpenSheetMusicDisplay.
+
+## Run locally
+
+```bash
+python -m venv .venv
+pip install -e ".[dev]"
+uvicorn app.main:app --reload
+```
+
+MuseScore 3 must be installed for PDF generation. Open `http://localhost:8000`.
+
+## Scope
+
+The MVP supports completed piano note events, one notated voice, MIDI/manual
+tempo, auto/manual time signature, four quantization grids, and three
+deterministic cleanup strengths. It intentionally does not infer hands,
+dynamics, pedal, fingerings, or multiple voices.
+
+## Development deployment
+
+Pushes to `develop` build on the private home-cluster runner and deploy to the
+`midi-sheet-music-dev` namespace. The application is exposed only on the
+cluster's Tailscale address at NodePort `30220`.

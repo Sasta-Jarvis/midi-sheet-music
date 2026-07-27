@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: midi-sheet-music
+  labels: {app.kubernetes.io/name: midi-sheet-music}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app.kubernetes.io/name: midi-sheet-music}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: midi-sheet-music}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: 127.0.0.1:5000/midi-sheet-music-dev:bootstrap
+          ports: [{name: http, containerPort: 8000}]
+          readinessProbe: {httpGet: {path: /health, port: http}, initialDelaySeconds: 5}
+          livenessProbe: {httpGet: {path: /health, port: http}, initialDelaySeconds: 20}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: temp, mountPath: /tmp}
+      volumes:
+        - name: temp
+          emptyDir: {sizeLimit: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: midi-sheet-music
+spec:
+  type: NodePort
+  selector: {app.kubernetes.io/name: midi-sheet-music}
+  ports:
+    - {name: http, port: 8000, targetPort: http, nodePort: 30220}
+

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIDI Sheet Music</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.9.5/build/opensheetmusicdisplay.min.js"></script>
+  </head>
+  <body>
+    <main>
+      <header><span class="eyebrow">Piano MIDI · deterministic cleanup</span><h1>Turn a performance into a score.</h1><p>Upload a piano MIDI file and get clean, quantized notation you can read, print, and refine.</p></header>
+      <form id="convert-form">
+        <label class="upload"><input required type="file" name="midi_file" accept=".mid,.midi" /><span id="file-label">Choose a MIDI file</span><small>.mid or .midi</small></label>
+        <div class="settings">
+          <label>Tempo<select name="tempo_mode"><option value="midi">Use MIDI tempo</option><option value="manual">Manual BPM</option></select></label>
+          <label id="bpm-field" hidden>BPM<input type="number" name="manual_bpm" min="20" max="300" value="120" /></label>
+          <label>Time signature<select name="time_signature"><option value="auto">Auto</option><option>4/4</option><option>3/4</option><option>6/8</option></select></label>
+          <label>Quantization<select name="quantization"><option value="quarter">Quarter</option><option value="eighth">Eighth</option><option value="sixteenth" selected>Sixteenth</option><option value="triplets">Triplets</option></select></label>
+          <label>Readability<select name="readability"><option value="literal">Literal</option><option value="balanced" selected>Balanced</option><option value="aggressive">Aggressive cleanup</option></select></label>
+        </div>
+        <button type="submit">Generate sheet music <span>→</span></button>
+        <p id="status" role="status"></p>
+      </form>
+      <section id="result" hidden>
+        <div class="result-head"><div><span class="eyebrow">Preview</span><h2>Your score</h2></div><div class="downloads"><a id="xml-download">MusicXML</a><a id="pdf-download">PDF</a></div></div>
+        <div id="score"></div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
+

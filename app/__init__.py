@@ -1,0 +1,2 @@
+"""MIDI sheet music application."""
+
