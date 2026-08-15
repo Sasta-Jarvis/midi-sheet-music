@@ -6,6 +6,8 @@ produces MusicXML with `music21`, engraves vector PDF pages with embedded
 Verovio and CairoSVG libraries, and previews the result with
 OpenSheetMusicDisplay. No desktop notation application is used by the service.
 
+Everything runs server-side; the only client dependency is a modern browser.
+
 ## Run locally
 
 ```bash
